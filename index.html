@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Undangan Pernikahan</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url('cover.jpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.55);
+      width: 100%;
+      height: 100%;
+      position: absolute;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .couple {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .date {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .guest-box {
+      margin: 20px 0;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .countdown div {
+      background: rgba(255,255,255,0.15);
+      padding: 10px;
+      border-radius: 6px;
+      min-width: 60px;
+    }
+
+    .countdown span {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #ffffff;
+      color: #000;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="container">
+    <div class="subtitle">THE WEDDING OF</div>
+
+    <div class="couple">
+      Fauziyah & Arif
+    </div>
+
+    <div class="date">
+      Jumat, 3 April 2026
+    </div>
+
+    <div class="guest-box">
+      Welcome,<br/>
+      <strong id="namaTamu">Tamu Undangan</strong>
+    </div>
+
+    <div class="countdown">
+      <div><span id="days">0</span>Hari</div>
+      <div><span id="hours">0</span>Jam</div>
+      <div><span id="minutes">0</span>Menit</div>
+      <div><span id="seconds">0</span>Detik</div>
+    </div>
+
+    <a href="https://theweddingoffauziyahandarif.my.canva.site/invitation" class="btn" id="openInvitation">
+      Buka Undangan
+    </a>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Ambil nama tamu dari URL
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get('nama');
+    if (nama) {
+      document.getElementById('namaTamu').innerText = decodeURIComponent(nama);
+    }
+
+    // Countdown
+    const targetDate = new Date("2026-04-03T08:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) return;
+
+      document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      document.getElementById("minutes").innerText = Math.floor((distance / (1000 * 60)) % 60);
+      document.getElementById("seconds").innerText = Math.floor((distance / 1000) % 60);
+    }, 1000);
+
+    // Play musik saat buka undangan
+    const btn = document.getElementById("openInvitation");
+    const music = document.getElementById("bgMusic");
+
+    btn.addEventListener("click", () => {
+      music.play();
+    });
+  </script>
+
+</body>
+</html>
